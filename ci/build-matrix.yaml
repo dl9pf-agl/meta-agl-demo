@@ -15,6 +15,10 @@ images:
   - {target: agl-cluster-demo-flutter, features: [agl-demo], sdk: false, machines: [qemux86-64], tiers: dispatch}
   - {target: agl-cluster-demo-qt, features: [agl-demo], sdk: false, machines: [qemux86-64], tiers: dispatch}
   - {target: agl-gateway-demo, features: [agl-demo], sdk: false, machines: [qemux86-64], tiers: dispatch}
+  # Raspberry Pi 4 and 5: manual runs only, so that a dispatch proves the build before any board image goes into the nightly
+  # (the BSP layer meta-raspberrypi is pinned in agl-ucb kas/pins.yml; the lab entries of lava/boards.toml in agl-ci come after).
+  - {target: agl-ivi-demo-qt, features: [agl-demo], sdk: false, machines: [raspberrypi4, raspberrypi5], tiers: dispatch}
+  - {target: agl-ivi-demo-flutter, features: [agl-demo], sdk: false, machines: [raspberrypi4, raspberrypi5], tiers: dispatch}
   # Board-only images, off while CI builds qemux86-64 only; re-enable with the boards:
   # - {target: agl-instrument-cluster-standalone-demo, features: [agl-ic], sdk: false, machines: [raspberrypi5, sparrow-hawk], tiers: dispatch}
   # - {target: agl-instrument-cluster-standalone-demo-slint, features: [agl-ic, agl-ic-slint], sdk: false, machines: [raspberrypi5, sparrow-hawk], tiers: dispatch}
