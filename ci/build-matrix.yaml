@@ -1,14 +1,15 @@
 # SPDX-License-Identifier: MIT
 # Images owned by meta-agl-demo. Schema and tools: https://github.com/dl9pf-agl/agl-ci (ci/scripts/_matrix.py).
-# Machines and tiers (selection of 2026-10-29): qemux86-64 only for now, and no image gates a pull request. `tiers: nightly` =
+# Machines and tiers: the Flutter and Qt demo images on qemux86-64, raspberrypi4 and raspberrypi5 (the boards of the LAVA lab); the other
+# images stay on qemux86-64 (selection of 2026-10-29). No image gates a pull request. `tiers: nightly` =
 # nightly, on release and on dispatch; `tiers: dispatch` = manual runs only. Tier presets come from agl-ci (ci/matrix-defaults.yaml).
 # `needs` makes a run of a repo it needs also build this repo's images (downstream chain, agl-ci chapter 13).
 needs: [meta-agl]
 machine_eula: {}
 
 images:
-  - {target: agl-ivi-demo-flutter, features: [agl-demo], sdk: false, machines: [qemux86-64], tiers: nightly}
-  - {target: agl-ivi-demo-qt, features: [agl-demo], sdk: false, machines: [qemux86-64], tiers: [nightly, release, dispatch]}
+  - {target: agl-ivi-demo-flutter, features: [agl-demo], sdk: false, machines: [qemux86-64, raspberrypi4, raspberrypi5], tiers: nightly}
+  - {target: agl-ivi-demo-qt, features: [agl-demo], sdk: false, machines: [qemux86-64, raspberrypi4, raspberrypi5], tiers: [nightly, release, dispatch]}
   # The KVM demo is built on an aarch64 host (host qemuarm64, guest virtio-aarch64, the layer's default). The x86-64 variant (host and guest qemux86-64) is
   # shelved: it fails in install_guest_images of agl-kvm-demo.bb, which does not find the guest image under that name.
   - {target: agl-kvm-demo, features: [agl-demo, agl-kvm], sdk: true, machines: [qemuarm64], tiers: nightly}
